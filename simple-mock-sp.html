@@ -273,41 +273,6 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
     }
-    .vmute {
-      position: absolute;
-      z-index: 5;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 76px;
-      height: 76px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: rgba(36, 48, 44, .55);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-      box-shadow: 0 8px 22px rgba(40, 50, 45, .28);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .vmute svg { width: 36px; height: 36px; display: none; pointer-events: none; }
-    .vmute svg.is-on { display: block; }
-    .video-player:not(.is-muted) .vmute {
-      left: auto;
-      top: auto;
-      right: 54px;
-      bottom: 8px;
-      transform: none;
-      width: 40px;
-      height: 40px;
-      background: rgba(36, 48, 44, .45);
-      box-shadow: none;
-    }
-    .video-player:not(.is-muted) .vmute svg { width: 22px; height: 22px; }
     .vfs {
       position: absolute;
       z-index: 5;
@@ -1882,10 +1847,6 @@
             title="説明会向け動画"
           ></video>
           <div class="vframe">
-            <button type="button" class="vmute" data-vmute aria-label="ミュート解除">
-              <svg class="is-on" data-vmute-off viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-              <svg data-vmute-on viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-            </button>
             <button type="button" class="vfs" data-vfs aria-label="全画面">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
             </button>
@@ -2292,13 +2253,7 @@
           wrap.classList.toggle("is-muted", muted);
           if (iconMuted) iconMuted.classList.toggle("is-on", muted);
           if (iconUnmuted) iconUnmuted.classList.toggle("is-on", !muted);
-          var badgeOff = wrap.querySelector("[data-vmute-off]");
-          var badgeOn = wrap.querySelector("[data-vmute-on]");
-          var badge = wrap.querySelector("[data-vmute]");
-          if (badgeOff) badgeOff.classList.toggle("is-on", muted);
-          if (badgeOn) badgeOn.classList.toggle("is-on", !muted);
           if (muteBtn) muteBtn.setAttribute("aria-label", muted ? "ミュート解除" : "ミュート");
-          if (badge) badge.setAttribute("aria-label", muted ? "ミュート解除" : "ミュート");
         }
         function syncProgress() {
           if (!seeking && isFinite(video.currentTime)) lastTime = video.currentTime;
